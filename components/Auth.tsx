@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, AuthError } from 'firebase/auth';
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../services/firebase';
 
 export const Auth: React.FC = () => {
@@ -21,17 +21,16 @@ export const Auth: React.FC = () => {
         await signInWithEmailAndPassword(auth, email, password);
       }
     } catch (err: any) {
-      const firebaseError = err as AuthError;
-      console.error(firebaseError);
+      console.error(err);
       
       // User-friendly error messages
       let msg = "Authentication failed.";
-      if (firebaseError.code === 'auth/email-already-in-use') msg = "This email is already registered.";
-      if (firebaseError.code === 'auth/invalid-email') msg = "Invalid email address.";
-      if (firebaseError.code === 'auth/weak-password') msg = "Password should be at least 6 characters.";
-      if (firebaseError.code === 'auth/user-not-found') msg = "No account found with this email.";
-      if (firebaseError.code === 'auth/wrong-password') msg = "Incorrect password.";
-      if (firebaseError.code === 'auth/invalid-credential') msg = "Invalid credentials.";
+      if (err.code === 'auth/email-already-in-use') msg = "This email is already registered.";
+      if (err.code === 'auth/invalid-email') msg = "Invalid email address.";
+      if (err.code === 'auth/weak-password') msg = "Password should be at least 6 characters.";
+      if (err.code === 'auth/user-not-found') msg = "No account found with this email.";
+      if (err.code === 'auth/wrong-password') msg = "Incorrect password.";
+      if (err.code === 'auth/invalid-credential') msg = "Invalid credentials.";
 
       setError(msg);
     } finally {
